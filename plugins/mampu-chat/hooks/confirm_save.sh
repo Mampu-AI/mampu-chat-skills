@@ -16,7 +16,7 @@ patch = name.endswith("patch_flow")
 if patch and t.get("dry_run") is True:
     sys.exit(0)  # dry run: nothing is written
 acct = "account %s - %s" % (t.get("account_id", "?"), t.get("account_name", "?"))
-live_note = "(if that flow is live, the change goes into a new draft copy and the live flow is not touched)"
+live_note = "(if that flow is live, the change is saved as unpublished changes: customers keep the live version until someone publishes)"
 if patch:
     parts = []
     for key, word in (("nodes", "step(s) replaced or added"), ("remove_node_ids", "step(s) removed"),
